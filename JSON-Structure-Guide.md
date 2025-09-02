@@ -227,7 +227,7 @@ The `"call"` object takes 2 keys and calls a specified script function whenever 
 
 For `snippet` types, the formatted string is passed the new value.
 
-For `udf` and `file` types, the function is passed the new value and contextual information:
+For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
 ```
 Begin Function { float fValue, int iMenu, int iSubmenu, int iOption, array_var menumap }
     ...
