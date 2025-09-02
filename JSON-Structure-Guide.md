@@ -15,6 +15,7 @@ This document provides a comprehensive guide to the JSON structure used by MCM E
   - [Option Types](#option-types)
   - [Option Objects](#option-objects)
   - [Option Visibility](#option-visibility)
+  - [Option Refresh](#option-refresh)
   - [Option Scripts](#option-scripts)
   - [Option Image](#option-image)
   - [Option String Array](#option-string-array)
@@ -93,7 +94,7 @@ You can use a combination of the regular requirements maps and nested arrays for
 
 Each menu is populated with submenus objects, sorted by consecutive string integer keys (e.g., `"1"`, `"2"`).
 
-> **Note:** The MCM framework limits each menu to a maximum of 10 submenus (from key `"1"` to `"10"`).
+> **ℹ️ Note:** The MCM framework limits each menu to a maximum of 10 submenus (from key `"1"` to `"10"`).
 
 ### Submenu Objects
 
@@ -158,16 +159,16 @@ Inside each submenu object, the `"options"` map lists all the individual setting
 
 Each option object defines a single setting in the MCM. It has several possible elements depending on its type.
 * `0`: **Header or Image.** A non-interactive title displayed in a large font. Can also be used to display a `.dds` image file by using the `filename` key.
-* `1`: **Dropdown.** A list of selectable string options.
-* `2`: **Integer Slider.** A slider for selecting a whole number within a defined range.
-* `2.5`: **Float Slider.** A slider for selecting a floating-point number within a defined range.
-* `3`: **Keybind.** A control that prompts the user to press a key, returning a DirectX scancode.
-* `4`: **On/Off Toggle.** A simple text toggle that switches between "On" and "Off".
-* `5`: **Checkbox.** A toggle that uses a checkmark box. It is functionally identical to Type 4.
-* `6`: **Custom Toggle.** A toggle that switches between custom `"textOn"` and `"textOff"` strings.
-* `7`: **Static Text.** A non-interactive text label that displays a string.
-* `8`: **Multi-Slider.** A single option that opens a menu to configure 2 or 3 separate numerical values at once.
-* `9`: **Color Picker.** A control that displays a color swatch and opens a menu to set three R, G, and B values from 0-255.
+* `1`: **Dropdown.** List of selectable string options. Supports up to 10 list entries.
+* `2`: **Integer Slider.** Slider for selecting a whole number within a defined range.
+* `2.5`: **Float Slider.** Slider for selecting a floating-point number within a defined range.
+* `3`: **Keybind.** Control that prompts the user to press a key, returning a DirectX scancode.
+* `4`: **On/Off Toggle.** Simple text toggle that switches between "On" and "Off".
+* `5`: **Checkbox.** Toggle that uses a checkmark box. It is functionally identical to Type 4.
+* `6`: **Custom Toggle.** Toggle that switches between custom `"textOn"` and `"textOff"` strings.
+* `7`: **Static Text.** Non-interactive text label that displays a string.
+* `8`: **Multi-Slider.** Single option that opens a slider menu to configure 2 or 3 separate numerical values at once.
+* `9`: **Color Picker.** Displays a color swatch and opens a HSV Color Picker to set three R, G, and B values from 0-255.
 
 ### Option Objects
 
@@ -180,7 +181,7 @@ Option objects can include the following key-value pairs.
 | `"enable"` | Int (0/1/2) | Any | ◧ | Controls option interactivity | [Option Visibility](#option-visibility)
 | `"state"` | Object | Any | ◧ | Controls option interactivity | [Option Visibility](#option-visibility)
 | `"mouse"` | String | Any | ❌ | Mouseover help text | --
-| `"refresh"` | Int (0/1) | Any | ❌ | Forces all submenus to revalidate their `"state"` element | --
+| `"refresh"` | Int (0/1) | Any | ❌ | Forces the active menu to refresh | [Option Refresh](#option-refresh)
 | `"indent"` | Float | Any | ❌ | Indents option by float magnitude | --
 | `"vars"` | Array | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ✅ | Array containing the variable objects the option will update | [Option Variables](#option-variables)
 | `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
@@ -197,7 +198,7 @@ Option objects can include the following key-value pairs.
 
 Include either the `"enable"` or `"state"` element to control a option's visibility state.
 
-> **Note:** If both options are included, the `"state"` element will always take priority.
+> **ℹ️ Note:** If both options are included, the `"state"` element will always take priority.
 
 * `"enable"`: Controls the option's interactivity.
   - `0`: **Hidden.** The option is not visible.
@@ -210,6 +211,16 @@ Include either the `"enable"` or `"state"` element to control a option's visibil
 "enable": 1,
 "state": { "form": "SomeQuest", "numVar": "SomeVariable", "value": 1, "disable": 1 },
 ```
+
+### Option Refresh
+
+The `"refresh"` element forces the active MCM menu to refresh itself.
+
+At the moment it only has one possible value:
+
+* `1`: Forces all submenus to revalidate their `"state"` element
+
+> **ℹ️ Note:** This can be useful if you want an option to control a submenu's visibility state.
 
 ### Option Scripts
 
@@ -288,10 +299,10 @@ Example: if the array includes two [Variable Objects](#variable-objects), the sc
     "value2Decimal": 0,
     "value1Increment": 10,
     "value2Increment": 5,
-    "value1Max": 100,
-    "value2Max": 50,
     "value1Min": 10,
-    "value2Min": 0
+    "value2Min": 0,
+    "value1Max": 100,
+    "value2Max": 50
 }
 ```
 
@@ -365,11 +376,13 @@ Value of an array variable index specified by name for the calling reference or 
 
 > **⚠️ Important:** You should always use public Auxiliary-Variables for interaction with MCM Extender. Private Auxiliary-Variables are not accessible outside of their source mod index.
 
+> **⚠️ Important:** Ensure the specified Auxiliary-Variable index has been initialized.
+
 * `"form"`: BaseForm or Reference Auxiliary variable owner (Editor ID String)
 * `"auxVar"`: Auxiliary variable name (String)
 * `"key"`: Index (Int)
 ```json
-{ "form": "Goo1", "auxVar": "*_MyAuxVar", "key": "MyStringMapKey", "configINI": "General:iYourOption", "default": 1 }
+{ "form": "Goo1", "auxVar": "*_MyAuxVar", "key": 0, "configINI": "General:iYourOption", "default": 1 }
 ```
 
 #### [JIP Reference-Map Array](https://geckwiki.com/index.php?title=Category:RefMap_Array_Functions_(JIP))
@@ -379,7 +392,7 @@ Value of an array variable index specified by name for the calling reference or 
 * `"form"`: BaseForm or Reference key
 * `"refMap"`: Ref map name (String)
 ```json
-{ "refMap": "*_MyRefMap", "key": "MyStringMapKey", "configINI": "General:iYourOption", "default": 1 }
+{ "refMap": "*_MyRefMap", "form": "SunnyRef", "configINI": "General:iYourOption", "default": 1 }
 ```
 
 #### Showoff Auxiliary String Maps (Undocumented)
