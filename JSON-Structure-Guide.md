@@ -219,8 +219,11 @@ The `"call"` object takes 2 keys and calls a specified script function whenever 
 | - | - | - | - |
 | `"udf"` | UDF EditorID | ``"call": { "type": "udf", "value": "YourOptionUDF" }`` | [Call](https://geckwiki.com/index.php?title=Call)
 | `"file"` | CompileScript path | ``"call": { "type": "file", "value": "Folder/YourOptionUDF.gek" }`` | [CompileScript](https://geckwiki.com/index.php?title=CompileScript)
+| `"event"` | Event name | ``"call": { "type": "event", "value": "MyCustomEvent" }`` | [DispatchEventAlt](https://geckwiki.com/index.php?title=DispatchEventAlt)
 | `"snippet"` | Formatted script string | ``"call": { "type": "snippet", "value": "Player.AddItem Stimpak %.2f" }`` | [RunScriptSnippet](https://geckwiki.com/index.php?title=RunScriptSnippet)
 | `"console"` | Formatted console string | ``"call": { "type": "console", "value": "TGM" }`` | [Console](https://geckwiki.com/index.php?title=Console)
+
+> **⚠️ Important:** JIP LN's [Console](https://geckwiki.com/index.php?title=Console) function is currently non functional.
 
 For `snippet` types, the formatted string is passed the new value.
 
