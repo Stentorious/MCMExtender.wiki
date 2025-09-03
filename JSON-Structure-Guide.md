@@ -254,9 +254,22 @@ Specify the image parameters by adding following key-value pairs to the option o
 | Key Name | Value Type | Required | Description |
 | - | - | :-: | - |
 | `"filename"` | String | ✅ | Path to the .dds image file to be displayed |
-| `"width"` | Int | ✅ | The display width of the image in pixels |
-| `"height"` | Int | ✅ | The display height of the image in pixels |
-| `"systemcolor"` | Int (0/1) | ✅ | A flag related to color rendering; set to 0 in the example. |
+| `"width"` | Int | ✅ | Display width of the image in pixels |
+| `"height"` | Int | ✅ | Display height of the image in pixels |
+| `"systemcolor"` | Int | ✅ | Systemcolor tint applied to the image. See [Systemcolor Indexes](#systemcolor-indexes) |
+
+#### Systemcolor Indexes
+
+Systemcolor is the color tint that will be applied to your image.
+
+The index corresponds to the tint of a specific interface component:
+
+* `0`: None (No Tint)
+* `1`: HUD
+* `2`: HUD Alt (Red)
+* `3`: Terminal (Green)
+* `4`: Pip-Boy
+* `5`: Pause Menu
 
 ### Option String Array
 
