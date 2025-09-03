@@ -2,8 +2,6 @@ Welcome to the [MCM Extender](https://www.nexusmods.com/newvegas/mods/93642) wik
 
 The [Mod Configuration Menu](https://www.nexusmods.com/newvegas/mods/42507) (MCM) is a popular framework that provides a central control panel for mods in Fallout: New Vegas. Traditionally, creating these menus required complex scripting and was limited to plugin-based mods (ESM/ESP).
 
-These menus were limited to plugin based mods (ESM/ESP) and required the author to set up a complex script to build and enable interaction with their menu. 
-
 MCM Extender solves these issues by introducing a powerful JSON framework that streamlines menu creation, enabling any mod type to include a feature-rich MCM without writing a single script.
 
 The framework supports the full MCM feature set, and can automatically manage:
