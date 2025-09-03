@@ -1,6 +1,6 @@
 # MCM Extender JSON Structure Guide
 
-This document provides a comprehensive guide to the JSON structure used by MCM Extender. For practical examples, refer to the `example_menu.json` file.
+This document provides a comprehensive guide to the JSON structure used by MCM Extender. For practical examples, refer to the `MCMExtenderExample.json` file included in the Example Menu downloads.
 
 ## Table of Contents
 
