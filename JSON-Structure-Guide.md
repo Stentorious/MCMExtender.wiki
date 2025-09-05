@@ -47,7 +47,7 @@ The root of the JSON file must contain metadata to provide information about the
 | `"description"` | String | ✅ | **UNUSED.** Reserved for future use. |
 | `"saveFile"` | String | ✅ | Path to the config file where settings are saved, relative to `Data\config\`. |
 | `"minMCMVersion"` | Float | ✅ | The minimum required MCM Gen version. |
-| `"minModVersion"` | Float | ✅ | The minimum required version of your mod. |
+| `"minModVersion"` | Float | ✅ | **UNUSED.** Reserved for future use. |
 | `"requirements"` | Array | ✅ | Defines conditions for the menu to be displayed. See [Requirements](#requirements). |
 | `"submenus"` | Map | ✅ | Contains all submenus for the mod. See [Submenus](#submenus). |
 
