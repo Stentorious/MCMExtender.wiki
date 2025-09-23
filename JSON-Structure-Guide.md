@@ -234,8 +234,6 @@ The `"call"` object takes 2 keys and calls a specified script function whenever 
 | `"snippet"` | Formatted script string | ``"call": { "type": "snippet", "value": "Player.AddItem Stimpak" }`` | [RunScriptSnippet](https://geckwiki.com/index.php?title=RunScriptSnippet)
 | `"console"` | Formatted console string | ``"call": { "type": "console", "value": "TGM" }`` | [Console](https://geckwiki.com/index.php?title=Console)
 
-> **⚠️ Important:** JIP LN's [Console](https://geckwiki.com/index.php?title=Console) function is currently non functional.
-
 For `snippet` types, the formatted string is passed the new value.
 
 For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
