@@ -387,8 +387,6 @@ Value of an array variable index specified by name for the calling reference or 
 
 #### [JIP Auxiliary-Variables](https://geckwiki.com/index.php?title=Category:Auxiliary-Variable_Functions_(JIP))
 
-> **⚠️ Important:** You should always use public Auxiliary-Variables for interaction with MCM Extender. Private Auxiliary-Variables are not accessible outside of their source mod index.
-
 > **⚠️ Important:** Ensure the specified Auxiliary-Variable index has been initialized.
 
 * `"form"`: BaseForm or Reference Auxiliary variable owner (Editor ID String)
@@ -399,8 +397,6 @@ Value of an array variable index specified by name for the calling reference or 
 ```
 
 #### [JIP Reference-Map Array](https://geckwiki.com/index.php?title=Category:RefMap_Array_Functions_(JIP))
-
-> **⚠️ Important:** You should always use public Reference-Maps for interaction with MCM Extender. Private Reference-Maps are not accessible outside of their source mod index.
 
 * `"form"`: BaseForm or Reference key
 * `"refMap"`: Ref map name (String)
