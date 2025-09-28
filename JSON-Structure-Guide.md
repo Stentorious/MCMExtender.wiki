@@ -238,7 +238,7 @@ For `snippet` types, the formatted string is passed the new value.
 
 For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
 ```
-Begin Function { float fValue, int iMenu, int iSubmenu, int iOption, array_var menumap }
+Begin Function { float fValue, int iMenu, int iSubmenu, int iOption, array_var aMenuMap }
     ...
 End
 ```
