@@ -477,7 +477,7 @@ Value of an array variable index specified by name for the calling reference or 
 
 While MCM Extender can directly modify variables and INI files, your mod's scripts may need to react to these changes in real-time (e.g., to update visuals or running processes).
 
-When the user closes the MCM menu, MCM Extender dispatches a `MCMExtUpdate` event. This event is passed an array of `modNames` that have been updated. Your scripts can listen for this event to know when to re-read settings and apply changes.
+When the user closes the MCM menu, MCM Extender dispatches a `MCMExtUpdate` event. This event is passed an array of `modName`s that have been updated. Your scripts can listen for this event to know when to re-read settings and apply changes.
 
 ```
 SetEventHandler "MCMExtUpdate" MyMCMMenuUpdateHandler
@@ -498,7 +498,9 @@ Begin Function { array_var aUpdatedMods }
 End
 ```
 
-When the user switches submenus, mod menu, or toggles the MCM window on/off , MCM Extender dispatches a `MCMExtMenuState` event. This event is passed the active `modNames` and `submenu` if selecting an MCM Extender supported menu. Otherwise it is passed an empty string and 0 (if selecting a legacy MCM menu) or -1 (if closing the MCM window).
+When the user switches submenus, mod menu, or toggles the MCM window off, MCM Extender dispatches a `MCMExtMenuState` event. 
+
+This event is passed the active `modName` and `submenu` if selecting an MCM Extender supported menu. Otherwise it is passed an empty string and `0` (if selecting a legacy MCM menu) or `-1` (if closing the MCM window).
 
 ```
 SetEventHandler "MCMExtMenuState" MyMCMMenuStateHandler
