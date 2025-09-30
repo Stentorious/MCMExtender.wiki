@@ -253,7 +253,7 @@ The special `"callOpen"`, `"callClose"`, and `"callLoop"` objects are variants o
 * `"callClose"`: Executes the script function once when the scale menu is closed.
 * `"callLoop"`: Executes the script function continuously while the scale menu is active.
 
-For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
+For `udf`, `file`, and `event` types, the function is passed the scale menu values and contextual information:
 ```
 Begin Function { int iSubmenu, int iOption, array_var aValues }
     ...
@@ -494,6 +494,27 @@ Begin Function { array_var aUpdatedMods }
 	endif
 
 	aUpdatedMods = ar_Null
+
+End
+```
+
+When the user switches submenus, mod menu, or toggles the MCM window on/off , MCM Extender dispatches a `MCMExtMenuState` event. This event is passed the active `modNames` and `submenu` if selecting an MCM Extender supported menu. Otherwise it is passed an empty string and 0 (if selecting a legacy MCM menu) or -1 (if closing the MCM window).
+
+```
+SetEventHandler "MCMExtMenuState" MyMCMMenuStateHandler
+```
+
+```
+scn MyMCMMenuStateHandler
+
+Begin Function { string_var sModName, int iSubmenu }
+
+	; Check if your mod's submenu 1 has been selected
+	if eval sModName == "YourModName" && iSubmenu == 1
+		; Run update logic here
+	endif
+
+	sv_Destruct sModName
 
 End
 ```
