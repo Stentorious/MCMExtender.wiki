@@ -498,7 +498,7 @@ Begin Function { array_var aUpdatedMods }
 End
 ```
 
-When the user switches submenus, mod menu, or toggles the MCM window off, MCM Extender dispatches a `MCMExtMenuState` event. 
+When the user switches submenu, mod menu, or toggles the MCM window off, MCM Extender dispatches a `MCMExtMenuState` event. 
 
 This event is passed the active `modName` and `submenu` if selecting an MCM Extender supported menu. Otherwise it is passed an empty string and `0` if selecting a legacy MCM menu, or `-1` if closing the MCM window.
 
