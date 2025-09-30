@@ -247,7 +247,7 @@ End
 
 Option type 1 can optionally be used to display an image instead of a string header.
 
-Specify the image properties by adding following key-value pairs to the 'image' object:
+Specify the image properties by adding following key-value pairs to the `image` object:
 
 | Key Name | Value Type | Required | Description |
 | - | - | :-: | - |
@@ -294,7 +294,7 @@ This array provides the text labels for option type 1. The array index correspon
 
 ### Option Scale Map
 
-A 'scale' object defines the appearance and parameters of the Scale Menu used by option types 2, 2.5, and 8.
+A `scale` object defines the appearance and parameters of the Scale Menu used by option types 2, 2.5, and 8.
 
 A `scale` object can include the following key-value pairs:
 
