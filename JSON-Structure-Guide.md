@@ -17,6 +17,7 @@ This document provides a comprehensive guide to the JSON structure used by MCM E
   - [Option Visibility](#option-visibility)
   - [Option Refresh](#option-refresh)
   - [Option Scripts](#option-scripts)
+    - [Option Scale Scripts](#option-scale-scripts)
   - [Option Image Map](#option-image-map)
   - [Option String Array](#option-string-array)
   - [Option Scale Map](#option-scale-map)
