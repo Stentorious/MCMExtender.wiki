@@ -185,6 +185,9 @@ Option objects can include the following key-value pairs.
 | `"indent"` | Float | Any | ❌ | Indents option by float magnitude | --
 | `"vars"` | Array | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ✅ | Array containing the variable objects the option will update | [Option Variables](#option-variables)
 | `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
+| `"callOpen"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function called when the scale menu is opened. | [Option Scale Scripts](#option-scale-scripts)
+| `"callClose"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function called when the scale menu is closed. | [Option Scale Scripts](#option-scale-scripts)
+| `"callLoop"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function callback loop when the scale menu is open. | [Option Scale Scripts](#option-scale-scripts)
 | `"scale"` | Map | `2`, `2.5`, `8` | ✅ | Map defining the slider's range, increment, etc. | [Option Scale Map](#option-scale-map)
 | `"prefix"` | String | `2`, `2.5`, `8` | ❌ | Prefix string before the value | --
 | `"suffix"` | String | `2`, `2.5`, `8` | ❌ | Suffix string after the value | --
@@ -234,11 +237,24 @@ The `"call"` object takes 2 keys and calls a specified script function whenever 
 | `"snippet"` | Formatted script string | ``"call": { "type": "snippet", "value": "Player.AddItem Stimpak" }`` | [RunScriptSnippet](https://geckwiki.com/index.php?title=RunScriptSnippet)
 | `"console"` | Formatted console string | ``"call": { "type": "console", "value": "TGM" }`` | [Console](https://geckwiki.com/index.php?title=Console)
 
-For `snippet` types, the formatted string is passed the new value.
-
 For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
 ```
 Begin Function { float fValue, int iMenu, int iSubmenu, int iOption, array_var aMenuMap }
+    ...
+End
+```
+
+#### Option Scale Scripts
+
+The special `"callOpen"`, `"callClose"`, and `"callLoop"` objects are variants of the standard `"call"` object. They are used to trigger a specified script function based on the state of the selected option's scale menu:
+
+* `"callOpen"`: Executes the script function once when the scale menu is first opened.
+* `"callClose"`: Executes the script function once when the scale menu is closed.
+* `"callLoop"`: Executes the script function continuously while the scale menu is active.
+
+For `udf`, `file`, and `event` types, the function is passed the new value and contextual information:
+```
+Begin Function { int iSubmenu, int iOption, array_var aValues }
     ...
 End
 ```
