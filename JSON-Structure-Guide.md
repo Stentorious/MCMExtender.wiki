@@ -17,7 +17,7 @@ This document provides a comprehensive guide to the JSON structure used by MCM E
   - [Option Visibility](#option-visibility)
   - [Option Refresh](#option-refresh)
   - [Option Scripts](#option-scripts)
-  - [Option Image](#option-image)
+  - [Option Image Map](#option-image-map)
   - [Option String Array](#option-string-array)
   - [Option Scale Map](#option-scale-map)
   - [Option Variables](#option-variables)
@@ -47,7 +47,7 @@ The root of the JSON file must contain metadata to provide information about the
 | `"description"` | String | ✅ | **UNUSED.** Reserved for future use. |
 | `"saveFile"` | String | ✅ | Path to the config file where settings are saved, relative to `Data\config\`. |
 | `"minMCMVersion"` | Float | ✅ | The minimum required MCM Gen version. |
-| `"minModVersion"` | Float | ✅ | **UNUSED.** Reserved for future use. |
+| `"minModVersion"` | Float | ❌ | **UNUSED.** Reserved for future use. |
 | `"requirements"` | Array | ❌ | Defines conditions for the menu to be displayed. See [Requirements](#requirements). |
 | `"submenus"` | Map | ✅ | Contains all submenus for the mod. See [Submenus](#submenus). |
 
@@ -158,7 +158,7 @@ Inside each submenu object, the `"options"` map lists all the individual setting
 ### Option Types
 
 Each option object defines a single setting in the MCM. It has several possible elements depending on its type.
-* `0`: **Header or Image.** A non-interactive title displayed in a large font. Can also be used to display a `.dds` image file by using the `filename` key.
+* `0`: **Header or Image.** A non-interactive title displayed in a large font. Can also be used to display a `.dds` image file by using the `image` object.
 * `1`: **Dropdown.** List of selectable string options. Supports up to 10 list entries.
 * `2`: **Integer Slider.** Slider for selecting a whole number within a defined range.
 * `2.5`: **Float Slider.** Slider for selecting a floating-point number within a defined range.
@@ -188,7 +188,7 @@ Option objects can include the following key-value pairs.
 | `"scale"` | Map | `2`, `2.5`, `8` | ✅ | Map defining the slider's range, increment, etc. | [Option Scale Map](#option-scale-map)
 | `"prefix"` | String | `2`, `2.5`, `8` | ❌ | Prefix string before the value | --
 | `"suffix"` | String | `2`, `2.5`, `8` | ❌ | Suffix string after the value | --
-| `"filename"` | String | `0` | ❌ | Path to the .dds image file to be displayed | [Option Image](#option-image)
+| `"image"` | Map | `0` | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
 | `"strings"` | Array | `1` | ✅ | Array of strings providing the text labels for option type 1 | [Option String Array](#option-string-array)
 | `"string"` | String | `7` | ✅ | String value to display | --
 | `"textOn"` | String | `6` | ❌ | Custom text for toggle "On" state. | --
@@ -243,11 +243,11 @@ Begin Function { float fValue, int iMenu, int iSubmenu, int iOption, array_var a
 End
 ```
 
-### Option Image
+### Option Image Map
 
 Option type 1 can optionally be used to display an image instead of a string header.
 
-Specify the image parameters by adding following key-value pairs to the option object:
+Specify the image properties by adding following key-value pairs to the 'image' object:
 
 | Key Name | Value Type | Required | Description |
 | - | - | :-: | - |
@@ -255,6 +255,21 @@ Specify the image parameters by adding following key-value pairs to the option o
 | `"width"` | Int | ✅ | Display width of the image in pixels |
 | `"height"` | Int | ✅ | Display height of the image in pixels |
 | `"systemcolor"` | Int | ✅ | Systemcolor tint applied to the image. See [Systemcolor Indexes](#systemcolor-indexes) |
+| `"offsetX"` | Int | ❌ | X offset from the center of the MCM options window |
+| `"offsetY"` | Int | ❌ | Y offset from the center of the MCM options window |
+
+Example: You want to display your mod's custom logo:
+
+```json
+"image": {
+	"filename": "Interface/YourCustomLogo.dds",
+    "width": "700",
+    "height": "350",
+    "systemcolor": 5,
+    "offsetX": 0,
+    "offsetY": -30
+}
+```
 
 #### Systemcolor Indexes
 
