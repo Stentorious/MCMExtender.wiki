@@ -156,6 +156,8 @@ You can optionally include a submenu with the key `"0"` to serve as a main or la
 
 Inside each submenu object, the `"options"` map lists all the individual setting controls. These are also sorted by string integer keys (`"1"`, `"2"`, etc.), which directly correspond to their display order in the MCM. You can skip numbers to create more complex layouts with empty spaces. These integer keys have a minimum value of `"1"`.
 
+> **ℹ️ Note:** The MCM framework limits each submenu to a maximum of 36 options (from key `"1"` to `"36"`).
+
 ### Option Types
 
 Each option object defines a single setting in the MCM. It has several possible elements depending on its type.
