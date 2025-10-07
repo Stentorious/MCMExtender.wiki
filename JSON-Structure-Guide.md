@@ -47,7 +47,7 @@ The root of the JSON file must contain metadata to provide information about the
 | `"displayName"` | String | ✅ | The mod name displayed in the MCM sidebar.
 | `"description"` | String | ✅ | **UNUSED.** Reserved for future use. |
 | `"saveFile"` | String | ✅ | Path to the config file where settings are saved, relative to `Data\config\`. |
-| `"minMCMVersion"` | Float | ✅ | The minimum required MCM Gen version. |
+| `"minMCMVersion"` | Float | ✅ | The minimum required MCM Extender version. |
 | `"minModVersion"` | Float | ❌ | **UNUSED.** Reserved for future use. |
 | `"requirements"` | Array | ❌ | Defines conditions for the menu to be displayed. See [Requirements](#requirements). |
 | `"submenus"` | Map | ✅ | Contains all submenus for the mod. See [Submenus](#submenus). |
@@ -525,7 +525,7 @@ End
 
 ## Translations and Localization
 
-MCM Gen supports localization, allowing you to provide translations for any string in your menu. This is handled by pairing specially formatted JSON strings with a corresponding translation file.
+MCM Extender supports localization, allowing you to provide translations for any string in your menu. This is handled by pairing specially formatted JSON strings with a corresponding translation file.
 
 The process involves two steps:
 
@@ -561,7 +561,7 @@ $Option1Name = Option Name
 $Option1Mouse = Option mouseover description.
 ```
 
-When the menu is loaded, MCM Gen will find any string value starting with $ and replace it with the corresponding text from your translation file.
+When the menu is loaded, MCM Extender will find any string value starting with $ and replace it with the corresponding text from your translation file.
 
 ## Best Practices & Common Pitfalls
 
