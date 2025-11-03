@@ -14,6 +14,7 @@ This document provides a comprehensive guide to the JSON structure used by MCM E
 - [Options](#options)
   - [Option Types](#option-types)
   - [Option Objects](#option-objects)
+    - [Option Element Variable Support](#option-element-variable-support)
   - [Option Visibility](#option-visibility)
   - [Option Refresh](#option-refresh)
   - [Option Scripts](#option-scripts)
@@ -161,7 +162,7 @@ Inside each submenu object, the `"options"` map lists all the individual setting
 ### Option Types
 
 Each option object defines a single setting in the MCM. It has several possible elements depending on its type.
-* `0`: **Header or Image.** A non-interactive title displayed in a large font. Can also be used to display a `.dds` image file by using the `image` object.
+* `0`: **Header or Image.** A non-interactive display element. By default, it displays the `"title"` string in a large font. You can override this to display a .dds image file instead by using the `"image"` object.
 * `1`: **Dropdown.** List of selectable string options. Supports up to 10 list entries.
 * `2`: **Integer Slider.** Slider for selecting a whole number within a defined range.
 * `2.5`: **Float Slider.** Slider for selecting a floating-point number within a defined range.
@@ -177,28 +178,47 @@ Each option object defines a single setting in the MCM. It has several possible 
 
 Option objects can include the following key-value pairs.
 
-| Key Name | Value Type | Option Type | Required | Description | Extra Info
-| - | - | - | :-: | - | - |
-| `"type"` 	| Int/Float | Any | ✅ | Option type | [Option Types](#option-types)
-| `"title"` | String | Any | ✅ | Display text | --
-| `"enable"` | Int (0/1/2) | Any | ◧ | Controls option interactivity | [Option Visibility](#option-visibility)
-| `"state"` | Object | Any | ◧ | Controls option interactivity | [Option Visibility](#option-visibility)
-| `"mouse"` | String | Any | ❌ | Mouseover help text | --
-| `"refresh"` | Int (0/1) | Any | ❌ | Forces the active menu to refresh | [Option Refresh](#option-refresh)
-| `"indent"` | Float | Any | ❌ | Indents option by float magnitude | --
-| `"vars"` | Array | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ✅ | Array containing the variable objects the option will update | [Option Variables](#option-variables)
-| `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
-| `"callOpen"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function called when the scale menu is opened. | [Option Scale Scripts](#option-scale-scripts)
-| `"callClose"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function called when the scale menu is closed. | [Option Scale Scripts](#option-scale-scripts)
-| `"callLoop"` | Object | `2`, `2.5`, `8`, `9` | ❌ | Script function callback loop when the scale menu is open. | [Option Scale Scripts](#option-scale-scripts)
-| `"scale"` | Map | `2`, `2.5`, `8` | ✅ | Map defining the slider's range, increment, etc. | [Option Scale Map](#option-scale-map)
-| `"prefix"` | String | `2`, `2.5`, `8` | ❌ | Prefix string before the value | --
-| `"suffix"` | String | `2`, `2.5`, `8` | ❌ | Suffix string after the value | --
-| `"image"` | Map | `0` | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
-| `"strings"` | Array | `1` | ✅ | Array of strings providing the text labels for option type 1 | [Option String Array](#option-string-array)
-| `"string"` | String | `7` | ✅ | String value to display | --
-| `"textOn"` | String | `6` | ❌ | Custom text for toggle "On" state. | --
-| `"textOff"` | String | `6` | ❌ | Custom text for toggle "Off" state. | --
+| Key Name | Value Type | Option Type | Required | Var Support | Description | Extra Info
+| - | - | - | :-: | - | - | - |
+| `"type"` 	| Int/Float | Any | ✅ | ✅ | Option type | [Option Types](#option-types)
+| `"title"` | String | Any | ✅ | ✅ | Display text | --
+| `"enable"` | Int (0/1/2) | Any | ◧ | ✅ | Controls option interactivity | [Option Visibility](#option-visibility)
+| `"state"` | Object | Any | ◧ | ❌ | Controls option interactivity | [Option Visibility](#option-visibility)
+| `"mouse"` | String | Any | ❌ | ✅ | Mouseover help text | --
+| `"refresh"` | Int (0/1) | Any | ❌ | ✅ | Forces the active menu to refresh | [Option Refresh](#option-refresh)
+| `"indent"` | Float | Any | ❌ | ✅ | Indents option by float magnitude | --
+| `"brightnessMul"` | Float | Any | ❌ | ✅ | Apply text brightness multiplier | --
+| `"vars"` | Array | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ✅ | ❌ | Array containing the variable objects the option will update | [Option Variables](#option-variables)
+| `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ❌ | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
+| `"callOpen"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function called when the scale menu is opened. | [Option Scale Scripts](#option-scale-scripts)
+| `"callClose"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function called when the scale menu is closed. | [Option Scale Scripts](#option-scale-scripts)
+| `"callLoop"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function callback loop when the scale menu is open. | [Option Scale Scripts](#option-scale-scripts)
+| `"scale"` | Map | `2`, `2.5`, `8` | ✅ | ❌ | Map defining the slider's range, increment, etc. | [Option Scale Map](#option-scale-map)
+| `"prefix"` | String | `2`, `2.5`, `8` | ❌ | ✅ | Prefix string before the value | --
+| `"suffix"` | String | `2`, `2.5`, `8` | ❌ | ✅ | Suffix string after the value | --
+| `"image"` | Map | `0` | ❌ | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
+| `"strings"` | Array | `1` | ✅ | ❌ | Array of strings providing the text labels for option type 1 | [Option String Array](#option-string-array)
+| `"string"` | String | `7` | ✅ | ✅ | String value to display | --
+| `"textOn"` | String | `6` | ❌ | ✅ | Custom text for toggle "On" state. | --
+| `"textOff"` | String | `6` | ❌ | ✅ | Custom text for toggle "Off" state. | --
+
+#### Option Element Variable Support
+
+[Variable Objects](#variable-objects) can be used to dynamically set the text or value of several option elements. When a [Variable Object](#variable-objects) is used in place of a standard value (String, Int, or Float), the MCM Extender will read the specified variable and use it to populate that element's value. This feature is particularly useful for creating dynamic menu elements.
+
+> **ℹ️ Note:** See the `Var Support` column in the Option Objects table for a complete list of supported elements. When used for display purposes, [Variable Objects](#variable-objects) do not require the `configINI` and `default` elements.
+
+Example: You want to display a dynamic title string from a JIP Auxiliary-Variable:
+
+```json
+"title": { "form": "Goo1", "auxVar": "*_MyAuxVar", "key": 0 }
+```
+
+Example: You want to dynamically adjust an option's text brightness from a JIP Auxiliary-Variable:
+
+```json
+"brightnessMul": { "form": "Goo1", "auxVar": "*_MyAuxVar", "key": 0 }
+```
 
 ### Option Visibility
 
@@ -500,7 +520,7 @@ Begin Function { array_var aUpdatedMods }
 End
 ```
 
-When the user switches submenu, mod menu, or toggles the MCM window off, MCM Extender dispatches a `MCMExtMenuState` event. 
+When the user switches submenu, mod menu, or toggles the MCM window off, MCM Extender dispatches a `MCMExtMenuState` event.
 
 This event is passed the active `modName` and `submenu` if selecting an MCM Extender supported menu. Otherwise it is passed an empty string and `0` if selecting a legacy MCM menu, or `-1` if closing the MCM window.
 
@@ -551,6 +571,7 @@ Next, you must provide a file containing the translated text.
 * **Format:** Inside this file, create a section called `[Translations]`. Under this section, define each translation key from your JSON file (including the $) and set its value to the desired text.
 
 ### Translation File Example
+
 Based on the JSON example above, the corresponding `MyAmazingMod.ini` might look like this:
 ```ini
 [Translations]
@@ -571,6 +592,8 @@ To ensure your MCM Extender JSON is valid and works as expected, keep the follow
 * **Case Sensitivity:** The JSON parser is case-sensitive. Always match the casing shown in this guide.
 * **Player Reference:** When a variable requires a reference to the Player, always use `"PlayerRef"`. Using `"Player"` points to the Player's BaseForm.
 * **Path Separators:** When defining file paths in keys like `"saveFile"` or for requirements, it is safest to use forward slashes (`/`) (e.g., `"Config/MyMod.ini"`). While backslashes (`\`) may work, forward slashes are more universally compatible.
+
+> **ℹ️ Hotloading JSON:** To quickly apply changes to your JSON file while in-game, you can hotload the updated file by simply closing and re-opening the pause menu. This forces the MCM Extender to re-read the configuration.
 
 ## Complete Minimal Example
 
