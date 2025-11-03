@@ -198,6 +198,7 @@ Option objects can include the following key-value pairs.
 | `"suffix"` | String | `2`, `2.5`, `8` | ❌ | ✅ | Suffix string after the value | --
 | `"image"` | Map | `0` | ❌ | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
 | `"strings"` | Array | `1` | ✅ | ❌ | Array of strings providing the text labels for option type 1 | [Option String Array](#option-string-array)
+| `"stringsAlt"` | Array | `1` | ❌ | ❌ | Array of strings providing the text display labels for option type 1 | [Option String Array](#option-string-array)
 | `"string"` | String | `7` | ✅ | ✅ | String value to display | --
 | `"textOn"` | String | `6` | ❌ | ✅ | Custom text for toggle "On" state. | --
 | `"textOff"` | String | `6` | ❌ | ✅ | Custom text for toggle "Off" state. | --
@@ -329,6 +330,15 @@ This array provides the text labels for option type 1. The array index correspon
 
 ```json
 "strings": [ "String 0", "String 1", "String 3" ]
+```
+
+You can optionally include a `stringsAlt` array to override the string displayed for the selected option type 1 value on the menu page.
+
+When provided, the string at the corresponding index in `stringsAlt` is displayed next to the option title, while the strings in `strings` are still used for the actual dropdown list. This is useful for displaying a shorter or less descriptive string in the main menu for brevity.
+
+```json
+"strings": [ "List String 0", "List String 1", "List String 2" ],
+"stringsAlt": [ "Display String 0", "Display String 1", "Display String 2" ]
 ```
 
 ### Option Scale Map
