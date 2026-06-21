@@ -181,7 +181,7 @@ Each option object defines a single setting in the MCM. It has several possible 
 Option objects can include the following key-value pairs.
 
 | Key Name | Value Type | Option Type | Required | Var Support | Description | Extra Info
-| - | - | - | :-: | - | - | - |
+| - | - | - | :-: | :-: | - | - |
 | `"type"` 	| Int/Float | Any | ✅ | ✅ | Option type | [Option Types](#option-types)
 | `"title"` | String | Any | ✅ | ✅ | Display text | --
 | `"enable"` | Int (0/1/2) | Any | 🔀 | ✅ | Controls option interactivity | [Option Visibility](#option-visibility)
