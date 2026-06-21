@@ -32,11 +32,12 @@ This document provides a comprehensive guide to the JSON structure used by MCM E
 
 ## Legend
 
-| Symbol | Description |
-| :-: | - |
-| ✅ | **Required:** This element must be included. |
-| ◧ | **Mutually Exclusive:** You must include one of the available options. |
-| ❌ | **Optional:** This element is not required. |
+| Symbol | Name | Description |
+| :-: | - | - |
+| ✅ | **Required** | Element must be included. |
+| 🔀 | **Mutually Exclusive** | Include one of the mutually exclusive elements. |
+| ➕ | **Optional** | Element can be optionally included. |
+| ❌ | **Unsupported** | Element is not supported. |
 
 ## Metadata
 
@@ -46,11 +47,9 @@ The root of the JSON file must contain metadata to provide information about the
 | - | - | :-: | - |
 | `"modName"` | String | ✅ | A unique internal identifier for the mod.
 | `"displayName"` | String | ✅ | The mod name displayed in the MCM sidebar.
-| `"description"` | String | ✅ | **UNUSED.** Reserved for future use. |
 | `"saveFile"` | String | ✅ | Path to the config file where settings are saved, relative to `Data\config\`. |
 | `"minMCMVersion"` | Float | ✅ | The minimum required MCM Extender version. |
-| `"minModVersion"` | Float | ❌ | **UNUSED.** Reserved for future use. |
-| `"requirements"` | Array | ❌ | Defines conditions for the menu to be displayed. See [Requirements](#requirements). |
+| `"requirements"` | Array | ➕ | Defines conditions for the menu to be displayed. See [Requirements](#requirements). |
 | `"submenus"` | Map | ✅ | Contains all submenus for the mod. See [Submenus](#submenus). |
 
 ## Requirements
@@ -105,13 +104,13 @@ Submenu objects can include the following key-value pairs:
 | Key Name | Value Type | Required | Description | Extra Info
 | - | - | :-: | - | - |
 | `"columns"` 	| Int (1/2) | ✅ | Number of columns for the submenu page, columns are populated form left to right, top to bottom. | --
-| `"listTitle"` | String | ✅ | Title of the submenu shown in the list on the left | --
-| `"pageTitle"` | String | ✅ | Title shown at the top of the submenu page | --
-| `"options"` | Map | ✅ | Map containing all the individual options for this submenu | [Submenu Options](#submenu-options)
-| `"enable"` | Int (0/1) | ◧ | Controls submenu visibility | [Submenu Visibility](#submenu-visibility)
-| `"state"` | Object | ◧ | Controls submenu visibility | [Submenu Visibility](#submenu-visibility)
-| `"active"` | Int (0/1) | ❌ | Marks the submenu as the default page to open, defaulting to submenu in the map if not included | --
-| `"requirements"` | Array | ❌ | Requirements array, submenu will only appear if requirements are met | [Requirements](#requirements)
+| `"listTitle"` | String | ✅ | Title of the submenu shown in the list on the left. | --
+| `"pageTitle"` | String | ✅ | Title shown at the top of the submenu page. | --
+| `"options"` | Map | ✅ | Map containing all the individual options for this submenu. | [Submenu Options](#submenu-options)
+| `"enable"` | Int (0/1) | 🔀 | Controls submenu visibility. | [Submenu Visibility](#submenu-visibility)
+| `"state"` | Object | 🔀 | Controls submenu visibility. | [Submenu Visibility](#submenu-visibility)
+| `"active"` | Int (0/1) | ➕ | Marks the submenu as the default page to open, defaulting to submenu in the map if not included. | --
+| `"requirements"` | Array | ➕ | Requirements array, submenu will only appear if requirements are met. | [Requirements](#requirements)
 
 ### Submenu Visibility
 
@@ -162,17 +161,20 @@ Inside each submenu object, the `"options"` map lists all the individual setting
 ### Option Types
 
 Each option object defines a single setting in the MCM. It has several possible elements depending on its type.
-* `0`: **Header or Image.** A non-interactive display element. By default, it displays the `"title"` string in a large font. You can override this to display a .dds image file instead by using the `"image"` object.
-* `1`: **Dropdown.** List of selectable string options. Supports up to 10 list entries.
-* `2`: **Integer Slider.** Slider for selecting a whole number within a defined range.
-* `2.5`: **Float Slider.** Slider for selecting a floating-point number within a defined range.
-* `3`: **Keybind.** Control that prompts the user to press a key, returning a DirectX scancode.
-* `4`: **On/Off Toggle.** Simple text toggle that switches between "On" and "Off".
-* `5`: **Checkbox.** Toggle that uses a checkmark box. It is functionally identical to Type 4.
-* `6`: **Custom Toggle.** Toggle that switches between custom `"textOn"` and `"textOff"` strings.
-* `7`: **Static Text.** Non-interactive text label that displays a string.
-* `8`: **Multi-Slider.** Single option that opens a slider menu to configure 2 or 3 separate numerical values at once.
-* `9`: **Color Picker.** Displays a color swatch and opens a HSV Color Picker to set three R, G, and B values from 0-255.
+
+| Type | Name | Description
+| - | - | - |
+| `0` | **Header/Image** | A non-interactive display element. By default, it displays the `"title"` string in a large font. You can override this to display a .dds image file instead by using the `"image"` object.
+| `1` | **Dropdown** | List of selectable string options. Supports up to 10 list entries.
+| `2` | **Integer Slider** | Slider for selecting a whole number within a defined range.
+| `2.5` | **Float Slider** | Slider for selecting a floating-point number within a defined range.
+| `3` | **Keybind** | Control that prompts the user to press a key, returning a DirectX scancode.
+| `4` | **On/Off Toggle** | Toggle that switches between "On" and "Off" strings.
+| `5` | **Checkbox** | Toggle that uses a checkmark box. It is functionally identical to Type 4.
+| `6` | **String Toggle** | Toggle that switches between custom `"textOn"` and `"textOff"` strings.
+| `7` | **Static Text** | Non-interactive text label that displays a string.
+| `8` | **Multi-Slider** | Single option that opens a slider menu to configure 2 or 3 separate numerical values at once.
+| `9` | **Color Picker** | Displays a color swatch and opens a HSV Color Picker to set three R, G, and B values from 0-255.
 
 ### Option Objects
 
@@ -182,26 +184,26 @@ Option objects can include the following key-value pairs.
 | - | - | - | :-: | - | - | - |
 | `"type"` 	| Int/Float | Any | ✅ | ✅ | Option type | [Option Types](#option-types)
 | `"title"` | String | Any | ✅ | ✅ | Display text | --
-| `"enable"` | Int (0/1/2) | Any | ◧ | ✅ | Controls option interactivity | [Option Visibility](#option-visibility)
-| `"state"` | Object | Any | ◧ | ❌ | Controls option interactivity | [Option Visibility](#option-visibility)
-| `"mouse"` | String | Any | ❌ | ✅ | Mouseover help text | --
-| `"refresh"` | Int (0/1) | Any | ❌ | ✅ | Forces the active menu to refresh | [Option Refresh](#option-refresh)
-| `"indent"` | Float | Any | ❌ | ✅ | Indents option by float magnitude | --
-| `"brightnessMul"` | Float | Any | ❌ | ✅ | Apply text brightness multiplier | --
+| `"enable"` | Int (0/1/2) | Any | 🔀 | ✅ | Controls option interactivity | [Option Visibility](#option-visibility)
+| `"state"` | Object | Any | 🔀 | ❌ | Controls option interactivity | [Option Visibility](#option-visibility)
+| `"mouse"` | String | Any | ➕ | ✅ | Mouseover help text | --
+| `"refresh"` | Int (0/1) | Any | ➕ | ✅ | Forces the active menu to refresh | [Option Refresh](#option-refresh)
+| `"indent"` | Float | Any | ➕ | ✅ | Indents option by float magnitude | --
+| `"brightnessMul"` | Float | Any | ➕ | ✅ | Apply text brightness multiplier | --
 | `"vars"` | Array | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ✅ | ❌ | Array containing the variable objects the option will update | [Option Variables](#option-variables)
-| `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ❌ | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
-| `"callOpen"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function called when the scale menu is opened. | [Option Scale Scripts](#option-scale-scripts)
-| `"callClose"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function called when the scale menu is closed. | [Option Scale Scripts](#option-scale-scripts)
-| `"callLoop"` | Object | `2`, `2.5`, `8`, `9` | ❌ | ❌ | Script function callback loop when the scale menu is open. | [Option Scale Scripts](#option-scale-scripts)
+| `"call"` | Object | `1`, `2`, `2.5`, `3`, `4`, `5`, `6`, `8`, `9` | ➕ | ❌ | Script function called whenever the option's value is changed. | [Option Scripts](#option-scripts)
+| `"callOpen"` | Object | `2`, `2.5`, `8`, `9` | ➕ | ❌ | Script function called when the scale menu is opened. | [Option Scale Scripts](#option-scale-scripts)
+| `"callClose"` | Object | `2`, `2.5`, `8`, `9` | ➕ | ❌ | Script function called when the scale menu is closed. | [Option Scale Scripts](#option-scale-scripts)
+| `"callLoop"` | Object | `2`, `2.5`, `8`, `9` | ➕ | ❌ | Script function callback loop when the scale menu is open. | [Option Scale Scripts](#option-scale-scripts)
 | `"scale"` | Map | `2`, `2.5`, `8` | ✅ | ❌ | Map defining the slider's range, increment, etc. | [Option Scale Map](#option-scale-map)
-| `"prefix"` | String | `2`, `2.5`, `8` | ❌ | ✅ | Prefix string before the value | --
-| `"suffix"` | String | `2`, `2.5`, `8` | ❌ | ✅ | Suffix string after the value | --
-| `"image"` | Map | `0` | ❌ | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
+| `"prefix"` | String | `2`, `2.5`, `8` | ➕ | ✅ | Prefix string before the value | --
+| `"suffix"` | String | `2`, `2.5`, `8` | ➕ | ✅ | Suffix string after the value | --
+| `"image"` | Map | `0` | ➕ | ❌ | Map defining the image's path, size, position, etc. | [Option Image Map](#option-image-map)
 | `"strings"` | Array | `1` | ✅ | ❌ | Array of strings providing the text labels for option type 1 | [Option String Array](#option-string-array)
-| `"stringsAlt"` | Array | `1` | ❌ | ❌ | Array of strings providing the text display labels for option type 1 | [Option String Array](#option-string-array)
+| `"stringsAlt"` | Array | `1` | ➕ | ❌ | Array of strings providing the text display labels for option type 1 | [Option String Array](#option-string-array)
 | `"string"` | String | `7` | ✅ | ✅ | String value to display | --
-| `"textOn"` | String | `6` | ❌ | ✅ | Custom text for toggle "On" state. | --
-| `"textOff"` | String | `6` | ❌ | ✅ | Custom text for toggle "Off" state. | --
+| `"textOn"` | String | `6` | ➕ | ✅ | Custom text for toggle "On" state. | --
+| `"textOff"` | String | `6` | ➕ | ✅ | Custom text for toggle "Off" state. | --
 
 #### Option Element Variable Support
 
@@ -295,8 +297,8 @@ Specify the image properties by adding following key-value pairs to the `image` 
 | `"width"` | Int | ✅ | Display width of the image in pixels |
 | `"height"` | Int | ✅ | Display height of the image in pixels |
 | `"systemcolor"` | Int | ✅ | Systemcolor tint applied to the image. See [Systemcolor Indexes](#systemcolor-indexes) |
-| `"offsetX"` | Int | ❌ | X offset from the center of the MCM options window |
-| `"offsetY"` | Int | ❌ | Y offset from the center of the MCM options window |
+| `"offsetX"` | Int | ➕ | X offset from the center of the MCM options window |
+| `"offsetY"` | Int | ➕ | Y offset from the center of the MCM options window |
 
 Example: You want to display your mod's custom logo:
 
@@ -349,8 +351,8 @@ A `scale` object can include the following key-value pairs:
 
 | Key Name | Value Type | Option Type | Required | Description
 | - | - | - | :-: | - |
-| `"title"` | String | Any | ❌ | Title shown in the scale menu (defaults to the option title if omitted)
-| `"suffix"` | String | `2`, `2.5` | ❌ | Text appended after the displayed value
+| `"title"` | String | Any | ➕ | Title shown in the scale menu (defaults to the option title if omitted)
+| `"suffix"` | String | `2`, `2.5` | ➕ | Text appended after the displayed value
 | `"valueDecimal"` | Int | `2`, `2.5` | ✅ | Number of decimal places to display
 | `"valueIncrement"` | Int/Float | `2`, `2.5` | ✅ | Step size for each scale menu increment
 | `"valueMin"` | Int/Float | `2`, `2.5` | ✅ |  Minimum selectable value in the scale menu
@@ -407,7 +409,7 @@ The simplest Variable Object is a key–value pair that saves the option value t
 | Key Name | Value Type | Required | Description |
 | - | - | :-: | - |
 | `"default"` | Int/Float | ✅ | The default value of the variable |
-| `"configINI"` | String | ❌ | The `section:key` for the value in the config INI file |
+| `"configINI"` | String | ➕ | The `section:key` for the value in the config INI file |
 
 ```json
 { "configINI": "General:iYourOption", "default": 1 }
@@ -598,7 +600,7 @@ When the menu is loaded, MCM Extender will find any string value starting with $
 
 To ensure your MCM Extender JSON is valid and works as expected, keep the following points in mind:
 
-* **Numeric Keys are Strings:** All keys in the `submenus` and `options` maps must be strings, even if they are numbers (e.g., use `"1"`, not `1`).
+* **Numeric Keys are Strings:** All keys in the `submenus` and `options` maps must be strings, even if they are numbers (e.g., use `"1":`, not `1:`).
 * **Case Sensitivity:** The JSON parser is case-sensitive. Always match the casing shown in this guide.
 * **Player Reference:** When a variable requires a reference to the Player, always use `"PlayerRef"`. Using `"Player"` points to the Player's BaseForm.
 * **Path Separators:** When defining file paths in keys like `"saveFile"` or for requirements, it is safest to use forward slashes (`/`) (e.g., `"Config/MyMod.ini"`). While backslashes (`\`) may work, forward slashes are more universally compatible.
