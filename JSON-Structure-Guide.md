@@ -319,12 +319,14 @@ Systemcolor is the color tint that will be applied to your image.
 
 The index corresponds to the tint of a specific interface component:
 
-* `0`: None (No Tint)
-* `1`: HUD
-* `2`: HUD Alt (Red)
-* `3`: Terminal (Green)
-* `4`: Pip-Boy
-* `5`: Pause Menu
+| Index | Description |
+| - | - |
+| `0` | None |
+| `1` | HUD |
+| `2` | HUD Alt (Red) |
+| `3` | Terminal (Green) |
+| `4` | Pip-Boy |
+| `5` | Pause Menu |
 
 ### Option String Array
 
