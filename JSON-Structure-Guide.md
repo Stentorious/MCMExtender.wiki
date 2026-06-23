@@ -83,7 +83,7 @@ You can also nest an array of requirements. This creates an **"OR"** block; the 
 You can use a combination of the regular requirements maps and nested arrays for more complex logic.
 ```json
 "requirements": [
-	{ "type": "plugin", "file": "SomeMod.esp" },
+    { "type": "plugin", "file": "SomeMod.esp" },
     [
         { "type": "plugin", "file": "SomeOtherMod.esp" },
         { "type": "file", "file": "NVSE/plugins/scripts/ln_SomeOtherMod.txt" }
@@ -103,7 +103,7 @@ Submenu objects can include the following key-value pairs:
 
 | Key Name | Value Type | Required | Description | Extra Info
 | - | - | :-: | - | - |
-| `"columns"` 	| Int (1/2) | ✅ | Number of columns for the submenu page, columns are populated form left to right, top to bottom. | --
+| `"columns"`     | Int (1/2) | ✅ | Number of columns for the submenu page, columns are populated form left to right, top to bottom. | --
 | `"listTitle"` | String | ✅ | Title of the submenu shown in the list on the left. | --
 | `"pageTitle"` | String | ✅ | Title shown at the top of the submenu page. | --
 | `"options"` | Map | ✅ | Map containing all the individual options for this submenu. | [Submenu Options](#submenu-options)
@@ -147,8 +147,8 @@ You can optionally include a submenu with the key `"0"` to serve as a main or la
 ```json
 "submenus" : {
     "0": { ... },
-	"1": { ... },
-	"2": { ... },
+    "1": { ... },
+    "2": { ... },
 }
 ```
 
@@ -182,7 +182,7 @@ Option objects can include the following key-value pairs.
 
 | Key Name | Value Type | Option Type | Required | Var Support | Description | Extra Info
 | - | - | - | :-: | :-: | - | - |
-| `"type"` 	| Int/Float | Any | ✅ | ✅ | Option type | [Option Types](#option-types)
+| `"type"`     | Int/Float | Any | ✅ | ✅ | Option type | [Option Types](#option-types)
 | `"title"` | String | Any | ✅ | ✅ | Display text | --
 | `"enable"` | Int (0/1/2) | Any | 🔀 | ✅ | Controls option interactivity | [Option Visibility](#option-visibility)
 | `"state"` | Object | Any | 🔀 | ❌ | Controls option interactivity | [Option Visibility](#option-visibility)
@@ -304,7 +304,7 @@ Example: You want to display your mod's custom logo:
 
 ```json
 "image": {
-	"filename": "Interface/YourCustomLogo.dds",
+    "filename": "Interface/YourCustomLogo.dds",
     "width": "700",
     "height": "350",
     "systemcolor": 5,
@@ -369,7 +369,7 @@ Example: if the array includes two [Variable Objects](#variable-objects), the sc
 
 ```json
 "scale": {
-	"title": "Health Threshold",
+    "title": "Health Threshold",
     "setting1": "Var1",
     "setting2": "Var2",
     "value1Decimal": 0,
@@ -522,12 +522,12 @@ scn MyMCMMenuUpdateHandler
 
 Begin Function { array_var aUpdatedMods }
 
-	; Check if your mod's modName is in the array and run update logic
-	if eval (Ar_Find "YourNodName" aUpdatedMods) != Ar_BadNumericIndex
-		; Run update logic here
-	endif
+    ; Check if your mod's modName is in the array and run update logic
+    if eval (Ar_Find "YourNodName" aUpdatedMods) != Ar_BadNumericIndex
+        ; Run update logic here
+    endif
 
-	aUpdatedMods = ar_Null
+    aUpdatedMods = ar_Null
 
 End
 ```
@@ -545,12 +545,12 @@ scn MyMCMMenuStateHandler
 
 Begin Function { string_var sModName, int iSubmenu }
 
-	; Check if your mod's submenu 1 has been selected
-	if eval sModName == "YourModName" && iSubmenu == 1
-		; Run update logic here
-	endif
+    ; Check if your mod's submenu 1 has been selected
+    if eval sModName == "YourModName" && iSubmenu == 1
+        ; Run update logic here
+    endif
 
-	sv_Destruct sModName
+    sv_Destruct sModName
 
 End
 ```
@@ -630,10 +630,12 @@ Here is a complete example of a minimal, valid JSON file for a single-page MCM. 
             "options": {
                 "1": {
                     "type": 0,
+                    "enable": 1,
                     "title": "General Settings"
                 },
                 "2": {
                     "type": 4,
+                    "enable": 1,
                     "title": "Enable Awesome Feature",
                     "mouse": "Toggles the main feature of the mod on or off.",
                     "vars": [
