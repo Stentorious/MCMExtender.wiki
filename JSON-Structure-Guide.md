@@ -319,7 +319,7 @@ Systemcolor is the color tint that will be applied to your image.
 
 The index corresponds to the tint of a specific interface component:
 
-| Index | Description |
+| Index | Color |
 | - | - |
 | `0` | None |
 | `1` | HUD |
